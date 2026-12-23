@@ -41,3 +41,11 @@ jobs:
             run: |
               npm ci
               npm test
+
+          - name: Publish frontend test report
+            uses: dorny/test-reporter@v1
+            if: always()
+            with:
+                name: Frontend unit tests results
+                path: bugtracker-frontend/test-results.xml
+                reporter: jest-junit
