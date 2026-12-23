@@ -49,3 +49,9 @@ jobs:
                 name: Frontend unit tests results
                 path: bugtracker-frontend/test-results.xml
                 reporter: jest-junit
+
+          - name: Check test report
+            if: always()
+            run: |
+                ls -la bugtracker-frontend/
+                cat bugtracker-frontend/test-results.xml
